@@ -1,7 +1,7 @@
 # FilterFusion Wiki
 
 ## 快速开始
-- [Home](/wiki/Home)
+- [Home](https://github.com/Chaniug/FilterFusion/wiki)
 - [🚀 安装与快速开始](/wiki/安装与快速开始)
 
 ## 配置与使用
