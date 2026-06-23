@@ -1,6 +1,8 @@
-# 常见问题 FAQ
+# ❓ 常见问题 FAQ
 
-## 使用问题
+---
+
+## 🔧 使用问题
 
 ### Q1：规则订阅后不生效？
 
@@ -18,6 +20,8 @@
 2. 在广告拦截工具中删除旧订阅，重新添加
 3. 手动触发"更新过滤器"
 ```
+
+---
 
 ### Q2：如何新增我自己的规则源？
 
@@ -38,6 +42,8 @@ python scripts/fetch_rules.py
 python scripts/merge_rules.py --category mobile  # 或 pc
 ```
 
+---
+
 ### Q3：GitHub Actions 每天自动运行吗？
 
 是的。`daily-update.yml` 使用 `cron` 表达式每天自动触发。
@@ -49,6 +55,8 @@ schedule:
   - cron: '0 0 * * *'  # 每天 UTC 0:00（北京时间 8:00）
 ```
 
+---
+
 ### Q4：为什么我的规则文件没有生成？
 
 **排查步骤**：
@@ -56,7 +64,8 @@ schedule:
 1. 检查 `config/sources.yaml` 中的 `custom_rules` 段是否正确
 2. 确认 `sources` 中引用的 id 都在上方的 `sources:` 段中定义
 3. 运行合并脚本时查看终端输出，是否有报错信息
-4. 检查 `fetch_meta.json`（临时目录）中的抓取结果
+
+---
 
 ### Q5：如何只生成手机端规则？
 
@@ -68,28 +77,20 @@ custom_rules:
     sources: [m1, m2, m3, b1, b2]  # 只含手机端和共用源
 ```
 
-或者注释掉电脑端的组合规则。
+---
 
-### Q6：规则文件太大，影响性能吗？
+## ⚙️ 配置问题
 
-规则文件大小对性能的影响微乎其微：
-
-- **内存占用** — uBlock Origin 等工具使用高效的数据结构，规则数不是线性影响
-- **匹配速度** — 基于哈希表，O(1) 查找
-- **网络流量** — 规则文件只下载一次，后续增量更新
-
-如果仍担心，可以使用自定义组合规则生成精简版。
-
-## 配置问题
-
-### Q7：`config/sources.yaml` 报语法错误？
+### Q6：`config/sources.yaml` 报语法错误？
 
 **常见原因**：
 
-1. **Tab 缩进** — YAML 不允许 Tab，必须用空格
-2. **冒号后缺空格** — `name:值` ❌，`name: 值` ✅
-3. **大小写错误** — `category: Mo` ❌（大小写敏感），`category: mo` ✅
-4. **URL 未加引号** — 如果 URL 含 `#` 等特殊字符，需用引号包裹
+| 错误 | 正确 ✅ | 错误 ❌ |
+|------|---------|---------|
+| Tab 缩进 | 两个空格缩进 | Tab 缩进 |
+| 冒号后缺空格 | `name: 值` | `name:值` |
+| 大小写错误 | `category: mo` | `category: Mo` |
+| URL 未加引号 | `url: "https://..."` | URL 含 `#` 未加引号 |
 
 **验证方法**：
 
@@ -98,16 +99,20 @@ custom_rules:
 python -c "import yaml; yaml.safe_load(open('config/sources.yaml'))"
 ```
 
-### Q8：`category` 填 `mobile` 还是 `mo`？
+---
 
-两个都可以！
+### Q7：`category` 填 `mobile` 还是 `mo`？
+
+**两个都可以！**
 
 - `mo` — 缩写（推荐，少打字）
 - `mobile` — 旧全称（兼容，向后兼容）
 
 脚本会自动映射为内部全称，无差别。
 
-### Q9：如何禁用某个规则源？
+---
+
+### Q8：如何禁用某个规则源？
 
 将整个源项用 `#` 注释掉：
 
@@ -118,11 +123,13 @@ python -c "import yaml; yaml.safe_load(open('config/sources.yaml'))"
   #   id: m2
 ```
 
-或者删除该项（注释更安全，方便日后恢复）。
+> 💡 注释比删除更安全，方便日后恢复。
 
-## 开发者问题
+---
 
-### Q10：如何本地运行测试？
+## 💻 开发者问题
+
+### Q9：如何本地运行测试？
 
 ```bash
 # 克隆项目
@@ -142,7 +149,9 @@ python -m scripts.merge_all
 ls dist/
 ```
 
-### Q11：如何贡献代码？
+---
+
+### Q10：如何贡献代码？
 
 1. Fork 本项目
 2. 创建特性分支（`git checkout -b feature/xxx`）
@@ -150,18 +159,24 @@ ls dist/
 4. 推送到 Fork（`git push origin feature/xxx`）
 5. 创建 Pull Request
 
-### Q12：Python 版本要求为什么是 3.14+？
+---
+
+### Q11：Python 版本要求为什么是 3.14+？
 
 FilterFusion 使用了 Python 3.14 的现代特性：
 
-- `datetime.UTC`（替代 `datetime.utcnow()`）
-- `StrEnum`（类型安全的枚举）
-- `from __future__ import annotations`（延迟类型求值）
-- `__slots__`（减少实例内存）
+| 特性 | 说明 |
+|------|------|
+| `datetime.UTC` | 替代 `datetime.utcnow()`（已弃用） |
+| `StrEnum` | 类型安全的枚举 |
+| `from __future__ import annotations` | 延迟类型求值 |
+| `__slots__` | 减少实例内存 |
 
 这些特性提升了代码质量和运行效率。
 
-## 下一步
+---
+
+## 📖 下一步
 
 - 了解完整配置方法 → [配置说明](/wiki/配置说明)
 - 学习自定义规则组合 → [自定义组合规则](/wiki/自定义组合规则)
